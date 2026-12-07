@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <boolean.h>
+#include <stdbool.h>
 
 /* **data -> *data[i] -> data[i][j]
 
@@ -23,6 +23,7 @@ Matrix *create_matrix(int row, int cols){
         return NULL;
     }
     
+    //Allocates the struct on the heap
     Matrix *matrix = malloc(sizeof(Matrix));
 
     if(matrix == NULL){
@@ -36,9 +37,10 @@ Matrix *create_matrix(int row, int cols){
   
     
     //I am allocating the grid here
+    //**float data; -> *data[i] -> data[i][j] */
     matrix->data = malloc(row * (sizeof(*matrix->data)));
     if(matrix->data == NULL){
-        free(matrix->data)
+        free(matrix->data);
         free(matrix);
         return NULL;
     }
@@ -67,12 +69,15 @@ Matrix *create_matrix(int row, int cols){
 
 
 
-bool destroy_matrix(Matrix matrix){
+bool destroy_matrix(Matrix *matrix){
+    if()
+    
 
 }
 
-
-Matrix *add_matrix(Matrix matrix1, Matrix matrix2){
+//because create matrix returns a pointer, the matrices themselves are pointers to 
+//structs
+Matrix *add_matrix(Matrix *matrix1, Matrix *matrix2){
 
     if(matrix1 == NULL || matrix2 == NULL){
         return NULL;
@@ -91,9 +96,9 @@ Matrix *add_matrix(Matrix matrix1, Matrix matrix2){
     }
 
     //Add using the loop now
-    for(int i = 0; i< row; i++){
-        for(int j = 0; j< cols; j++){
-            matrix3[i][j] = matrix1[i][j] + matrix2[i][j];
+    for(int i = 0; i<matrix1->row; i++){
+        for(int j = 0; j< matrix1->cols; j++){
+            matrix3->data[i][j] = matrix1->data[i][j] + matrix2->data[i][j];
         }
     }
 
@@ -101,7 +106,7 @@ Matrix *add_matrix(Matrix matrix1, Matrix matrix2){
 
 }
 
-Matrix subtract_matrix(Matrix matrix1, Matrix matrix2){
+Matrix *subtract_matrix(Matrix matrix1, Matrix matrix2){
     if(matrix1 == NULL || matrix2 == NULL){
         return NULL;
     }
@@ -119,11 +124,11 @@ Matrix subtract_matrix(Matrix matrix1, Matrix matrix2){
     }
 
     
-    
+
     //Add using the loop now
-    for(int i = 0; i< row; i++){
-        for(int j = 0; j< cols; j++){
-            matrix3[i][j] = matrix1[i][j] - matrix2[i][j];
+    for(int i = 0; i< matrix1->row; i++){
+        for(int j = 0; j< matrix1->cols; j++){
+            matrix3->data[i][j] = matrix1->data[i][j] - matrix2->data[i][j];
         }
     }
 
