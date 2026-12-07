@@ -30,7 +30,7 @@ Matrix *create_matrix(int row, int cols){
         //free(matrix);
         return NULL;
     }
-
+    //initializing the row and cols
     matrix->row = row;
     matrix->cols = cols;
 
@@ -70,7 +70,12 @@ Matrix *create_matrix(int row, int cols){
 
 
 bool destroy_matrix(Matrix *matrix){
-    if()
+    if(matrix == NULL){
+        return false;
+    } else{
+
+
+    }
     
 
 }
@@ -81,9 +86,7 @@ Matrix *add_matrix(Matrix *matrix1, Matrix *matrix2){
 
     if(matrix1 == NULL || matrix2 == NULL){
         return NULL;
-    }
-
-    //Matrices must have the same number of row and columns
+    }//Matrices must have the same number of row and column
     else if(matrix1->row != matrix2->row || matrix1 -> cols != matrix2->cols){
         return NULL;
     }
