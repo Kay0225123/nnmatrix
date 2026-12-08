@@ -24,6 +24,7 @@ Matrix *create_matrix(int row, int cols){
     }
     
     //Allocates the struct on the heap
+    //**data
     Matrix *matrix = malloc(sizeof(Matrix));
 
     if(matrix == NULL){
@@ -73,7 +74,15 @@ bool destroy_matrix(Matrix *matrix){
     if(matrix == NULL){
         return false;
     } else{
-
+        //**data -> *data[i] -> data[i][j] 
+        // Because of this order I have to start freeing from the data [i][j]*/
+        for(int i = 0; i<matrix->row; i++){
+            free(matrix->data[i]);
+        }
+        //free the array of pointers
+        free(matrix->data);
+        //free the struct
+        free(matrix);
 
     }
     
@@ -86,7 +95,7 @@ Matrix *add_matrix(Matrix *matrix1, Matrix *matrix2){
 
     if(matrix1 == NULL || matrix2 == NULL){
         return NULL;
-    }//Matrices must have the same number of row and column
+    }//Matrices must have the same number of rows and columns
     else if(matrix1->row != matrix2->row || matrix1 -> cols != matrix2->cols){
         return NULL;
     }
@@ -113,21 +122,15 @@ Matrix *subtract_matrix(Matrix matrix1, Matrix matrix2){
     if(matrix1 == NULL || matrix2 == NULL){
         return NULL;
     }
-
     //Matrices must have the same number of row and columns
     else if(matrix1->row != matrix2->row || matrix1 -> cols != matrix2->cols){
         return NULL;
     }
-
     //use of create matrix
     Matrix *matrix3 = create_matrix(matrix1->row, matrix1->cols);
-    
     if(matrix3 == NULL){
         return NULL;
     }
-
-    
-
     //Add using the loop now
     for(int i = 0; i< matrix1->row; i++){
         for(int j = 0; j< matrix1->cols; j++){
@@ -141,7 +144,9 @@ Matrix *subtract_matrix(Matrix matrix1, Matrix matrix2){
 
 
 
-Matrix multiply_matrix(Matrix matrix1, Matrix matrix2){
-
+Matrix *multiply_matrix(Matrix *matrix1, Matrix *matrix2){
+    if(matrix1 == NULL || matrix2 == NULL ){
+        return NULL
+    }
 
 }
